@@ -164,7 +164,29 @@
   .btn:active{transform:scale(.98)}
   .btn-primary{background:var(--blue);color:#fff}
   .btn-ghost{background:transparent;color:var(--blue-deep)}
-  .btn:focus-visible,.copy-btn:focus-visible,.card a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .btn:focus-visible,.copy-btn:focus-visible,.card a:focus-visible,.ad-link:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+  /* ---------- Iklan sponsor (seperti di LokerKu) ---------- */
+  .ad-box{
+    margin-top:22px;
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:20px;box-shadow:var(--shadow);
+    padding:18px;text-align:center;overflow:hidden;
+  }
+  .ad-label{margin:0 0 12px;color:var(--muted);font-size:13px;font-weight:700}
+  .ad-banner{
+    display:flex;justify-content:center;align-items:center;
+    min-height:250px;max-width:100%;overflow:hidden;
+  }
+  .ad-banner iframe{max-width:100%;border:0}
+  .ad-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+  .ad-link{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:44px;padding:10px 18px;border-radius:12px;
+    border:2px solid var(--line);background:transparent;
+    color:var(--blue-deep);font-weight:800;font-size:14px;text-decoration:none;
+  }
+  @media(max-width:380px){.ad-box{padding:14px 8px}}
 
   section{margin-top:38px}
   section > h2{font-size:clamp(22px,5vw,28px);margin:0 0 6px;letter-spacing:-.01em}
@@ -267,6 +289,26 @@
       <button class="btn btn-ghost" type="button" data-copy="https://github.com/bintangscholz">Salin Link</button>
     </div>
   </div>
+
+  <aside class="ad-box" aria-label="Iklan sponsor">
+    <p class="ad-label">Iklan • Sponsor</p>
+    <div class="ad-banner">
+      <script>
+        atOptions = {
+          'key' : 'dec92f7efc46c340c7cae80e13ad1e9a',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://carwheelcn.com/22/dec92f7efc46c340c7cae80e13ad1e9a"></script>
+    </div>
+    <div class="ad-links">
+      <a class="ad-link" href="https://asiafilm.org/4/7ff606158ca105b26cf0b7dfb277ec90" target="_blank" rel="sponsored noopener">Penawaran Sponsor 1</a>
+      <a class="ad-link" href="https://apiguinee.org/4/dd7c9aa3f6661c56cf5c75a2836a9617" target="_blank" rel="sponsored noopener">Penawaran Sponsor 2</a>
+    </div>
+  </aside>
 
   <section aria-labelledby="judul-proyek">
     <h2 id="judul-proyek">Website yang sudah live</h2>
