@@ -21,8 +21,6 @@
     --sky:#dff2ff;
     --green:#0a9d62;
     --green-bg:#e2f7ec;
-    --red:#c93a3a;
-    --red-bg:#fdecec;
     --shadow:0 14px 34px rgba(7,95,168,.12);
   }
   @media (prefers-color-scheme: dark){
@@ -37,8 +35,6 @@
       --sky:#123a63;
       --green:#4ade9e;
       --green-bg:#0d3d2b;
-      --red:#ff9a9a;
-      --red-bg:#4a1f24;
       --shadow:0 14px 34px rgba(0,0,0,.35);
     }
   }
@@ -170,30 +166,9 @@
   .btn-ghost{background:transparent;color:var(--blue-deep)}
   .btn:focus-visible,.copy-btn:focus-visible,.card a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 
-  /* ---------- Penjelasan 404 ---------- */
   section{margin-top:38px}
   section > h2{font-size:clamp(22px,5vw,28px);margin:0 0 6px;letter-spacing:-.01em}
   section > p.lead{margin:0 0 18px;color:var(--muted);max-width:680px}
-  .compare{display:grid;gap:14px}
-  @media(min-width:720px){.compare{grid-template-columns:1fr 1fr}}
-  .compare .box{
-    border-radius:18px;padding:20px;border:1px solid var(--line);
-    background:var(--surface);
-  }
-  .box .label{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
-  .box.bad .label{color:var(--red)}
-  .box.good .label{color:var(--green)}
-  .box .addr{
-    margin:8px 0 6px;font-size:clamp(16px,4vw,19px);font-weight:800;word-break:break-all;
-  }
-  .box.bad .addr{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
-  .box p{margin:0;color:var(--muted);font-size:15px}
-  .badge{
-    display:inline-block;margin-top:12px;padding:4px 12px;border-radius:999px;
-    font-size:13px;font-weight:800;
-  }
-  .badge-bad{background:var(--red-bg);color:var(--red)}
-  .badge-good{background:var(--green-bg);color:var(--green)}
 
   /* ---------- Proyek ---------- */
   .grid{display:grid;gap:16px}
@@ -292,25 +267,6 @@
       <button class="btn btn-ghost" type="button" data-copy="https://github.com/bintangscholz">Salin Link</button>
     </div>
   </div>
-
-  <section aria-labelledby="judul-404">
-    <h2 id="judul-404">Kenapa kemarin muncul 404?</h2>
-    <p class="lead">Karena username GitHub sudah diganti. Alamat lama yang pakai tambahan <b>-del</b> sudah tidak berlaku, jadi siapa pun yang membukanya akan ketemu halaman 404 Not Found. Alamat barunya tanpa <b>-del</b>, dan itu yang aktif sekarang.</p>
-    <div class="compare">
-      <div class="box bad">
-        <span class="label">Alamat lama, jangan dipakai</span>
-        <p class="addr">github.com/bintangscholz-del</p>
-        <p>Sudah mati sejak username diganti. Link lama yang pernah dibagikan perlu diganti dengan yang baru.</p>
-        <span class="badge badge-bad">404 Not Found</span>
-      </div>
-      <div class="box good">
-        <span class="label">Alamat baru, pakai yang ini</span>
-        <p class="addr">github.com/bintangscholz</p>
-        <p>Profil publik Bintang Scholz. Semua website di bawah ini juga pindah ke alamat baru ini.</p>
-        <span class="badge badge-good">Aktif dan publik</span>
-      </div>
-    </div>
-  </section>
 
   <section aria-labelledby="judul-proyek">
     <h2 id="judul-proyek">Website yang sudah live</h2>
