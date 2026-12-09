@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Profil Bintang Scholz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f2f8ff;
+    --surface:#ffffff;
+    --ink:#0b2a4a;
+    --muted:#52708f;
+    --line:#d7e9fa;
+    --blue:#0b84e6;
+    --blue-deep:#075fa8;
+    --sky:#dff2ff;
+    --green:#0a9d62;
+    --green-bg:#e2f7ec;
+    --red:#c93a3a;
+    --red-bg:#fdecec;
+    --shadow:0 14px 34px rgba(7,95,168,.12);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#061a30;
+      --surface:#0b2a4a;
+      --ink:#eef7ff;
+      --muted:#a9c8e4;
+      --line:#1d4a73;
+      --blue:#39a8ff;
+      --blue-deep:#7cc7ff;
+      --sky:#123a63;
+      --green:#4ade9e;
+      --green-bg:#0d3d2b;
+      --red:#ff9a9a;
+      --red-bg:#4a1f24;
+      --shadow:0 14px 34px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+
+  /* ---------- Hero angkasa dan laut ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(180deg,#041b38 0%,#073763 52%,#0b84e6 100%);
+    color:#fff;
+    text-align:center;
+    padding:44px 20px 96px;
+  }
+  .stars,.stars::before,.stars::after{
+    position:absolute;inset:0;content:"";pointer-events:none;
+    background-repeat:repeat;
+  }
+  .stars{
+    background-image:
+      radial-gradient(2px 2px at 12% 22%,#fff 50%,transparent 51%),
+      radial-gradient(1.6px 1.6px at 32% 12%,#cfeaff 50%,transparent 51%),
+      radial-gradient(2.4px 2.4px at 55% 28%,#fff 50%,transparent 51%),
+      radial-gradient(1.6px 1.6px at 74% 14%,#ffe9a8 50%,transparent 51%),
+      radial-gradient(2px 2px at 88% 32%,#fff 50%,transparent 51%),
+      radial-gradient(1.4px 1.4px at 22% 44%,#cfeaff 50%,transparent 51%),
+      radial-gradient(1.8px 1.8px at 66% 46%,#fff 50%,transparent 51%),
+      radial-gradient(1.4px 1.4px at 44% 38%,#ffe9a8 50%,transparent 51%);
+    background-size:420px 260px;
+    animation:twinkle 3.2s ease-in-out infinite alternate;
+  }
+  .stars::before{background-size:300px 200px;opacity:.55;transform:translateX(70px)}
+  .stars::after{background-size:540px 320px;opacity:.4;transform:translateX(-90px)}
+  @keyframes twinkle{from{opacity:.75}to{opacity:1}}
+  .moon{
+    position:absolute;top:26px;right:8%;
+    width:44px;height:44px;border-radius:50%;
+    background:#fff6cf;
+    box-shadow:0 0 26px 8px rgba(255,240,180,.45);
+  }
+  .moon::after{
+    content:"";position:absolute;top:-4px;left:14px;
+    width:38px;height:38px;border-radius:50%;background:#06294f;
+  }
+  .avatar{
+    position:relative;z-index:1;
+    width:92px;height:92px;margin:0 auto 16px;
+    border-radius:50%;
+    display:grid;place-items:center;
+    font-size:40px;font-weight:800;color:#073763;
+    background:linear-gradient(145deg,#ffffff,#bfe6ff);
+    border:4px solid rgba(255,255,255,.75);
+    box-shadow:0 12px 30px rgba(0,0,0,.3);
+  }
+  .hero h1{
+    position:relative;z-index:1;
+    margin:0;font-size:clamp(30px,7vw,46px);font-weight:800;letter-spacing:-.02em;
+  }
+  .hero .tagline{
+    position:relative;z-index:1;
+    margin:10px auto 0;max-width:560px;
+    color:#d9efff;font-size:clamp(15px,3.6vw,18px);
+  }
+  .status-pill{
+    position:relative;z-index:1;
+    display:inline-flex;align-items:center;gap:8px;
+    margin-top:20px;padding:8px 16px;border-radius:999px;
+    background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.45);
+    font-size:14px;font-weight:700;
+  }
+  .dot{width:10px;height:10px;border-radius:50%;background:#4ade9e;box-shadow:0 0 0 4px rgba(74,222,158,.25)}
+  .waves{position:absolute;left:0;right:0;bottom:-2px;height:74px;overflow:hidden;pointer-events:none}
+  .waves svg{position:absolute;bottom:0;left:0;width:200%;height:100%}
+  .wave-back{opacity:.35;animation:drift 11s linear infinite}
+  .wave-front{animation:drift 7s linear infinite reverse}
+  .wave-front path{fill:var(--bg)}
+  @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion: reduce){
+    .stars,.wave-back,.wave-front{animation:none}
+    html{scroll-behavior:auto}
+  }
+
+  main{max-width:980px;margin:0 auto;padding:0 18px 54px}
+
+  /* ---------- Kartu link utama ---------- */
+  .main-link{
+    margin-top:-52px;position:relative;z-index:2;
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:22px;box-shadow:var(--shadow);
+    padding:24px;
+    display:flex;flex-wrap:wrap;align-items:center;gap:18px;
+  }
+  .main-link .info{flex:1 1 280px;min-width:0}
+  .main-link h2{margin:0 0 4px;font-size:20px}
+  .main-link p{margin:0;color:var(--muted);font-size:15px}
+  .url{
+    display:block;margin-top:10px;
+    font-size:clamp(17px,4.4vw,22px);font-weight:800;color:var(--blue-deep);
+    word-break:break-all;text-decoration:none;
+    padding:6px 0;
+  }
+  .actions{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:48px;padding:12px 20px;border-radius:14px;
+    font-weight:800;font-size:15px;text-decoration:none;
+    border:2px solid var(--blue);
+    transition:transform .15s ease,background .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-ghost{background:transparent;color:var(--blue-deep)}
+  .btn:focus-visible,.copy-btn:focus-visible,.card a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+  /* ---------- Penjelasan 404 ---------- */
+  section{margin-top:38px}
+  section > h2{font-size:clamp(22px,5vw,28px);margin:0 0 6px;letter-spacing:-.01em}
+  section > p.lead{margin:0 0 18px;color:var(--muted);max-width:680px}
+  .compare{display:grid;gap:14px}
+  @media(min-width:720px){.compare{grid-template-columns:1fr 1fr}}
+  .compare .box{
+    border-radius:18px;padding:20px;border:1px solid var(--line);
+    background:var(--surface);
+  }
+  .box .label{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+  .box.bad .label{color:var(--red)}
+  .box.good .label{color:var(--green)}
+  .box .addr{
+    margin:8px 0 6px;font-size:clamp(16px,4vw,19px);font-weight:800;word-break:break-all;
+  }
+  .box.bad .addr{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
+  .box p{margin:0;color:var(--muted);font-size:15px}
+  .badge{
+    display:inline-block;margin-top:12px;padding:4px 12px;border-radius:999px;
+    font-size:13px;font-weight:800;
+  }
+  .badge-bad{background:var(--red-bg);color:var(--red)}
+  .badge-good{background:var(--green-bg);color:var(--green)}
+
+  /* ---------- Proyek ---------- */
+  .grid{display:grid;gap:16px}
+  @media(min-width:720px){.grid{grid-template-columns:repeat(3,1fr)}}
+  .card{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:20px;padding:22px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .card .icon{
+    width:52px;height:52px;border-radius:16px;display:grid;place-items:center;
+    background:var(--sky);color:var(--blue-deep);
+  }
+  .card h3{margin:2px 0 0;font-size:19px}
+  .card p{margin:0;color:var(--muted);font-size:15px;flex:1}
+  .card .site{
+    font-weight:700;color:var(--blue-deep);font-size:14px;word-break:break-all;
+  }
+  .card .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .card .open{
+    display:inline-flex;align-items:center;min-height:44px;
+    padding:10px 16px;border-radius:12px;background:var(--blue);color:#fff;
+    font-weight:800;font-size:14px;text-decoration:none;
+  }
+  .card .repo{
+    display:inline-flex;align-items:center;min-height:44px;
+    padding:10px 14px;border-radius:12px;border:2px solid var(--line);
+    font-weight:700;font-size:14px;text-decoration:none;color:var(--ink);
+  }
+  .live{
+    align-self:flex-start;display:inline-flex;align-items:center;gap:7px;
+    background:var(--green-bg);color:var(--green);
+    padding:4px 12px;border-radius:999px;font-size:13px;font-weight:800;
+  }
+  .live i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+
+  /* ---------- Daftar salin link ---------- */
+  .link-list{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:20px;overflow:hidden;box-shadow:var(--shadow);
+  }
+  .link-item{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:16px 20px;
+  }
+  .link-item + .link-item{border-top:1px solid var(--line)}
+  .link-item .what{flex:1 1 220px;min-width:0}
+  .link-item .what b{display:block;font-size:15px}
+  .link-item .what span{color:var(--muted);font-size:14px;word-break:break-all}
+  .copy-btn{
+    min-height:44px;padding:10px 18px;border-radius:12px;
+    border:2px solid var(--blue);background:transparent;
+    color:var(--blue-deep);font-weight:800;font-size:14px;
+  }
+
+  footer{
+    margin-top:44px;text-align:center;color:var(--muted);font-size:14px;
+  }
+  footer .stars-line{color:var(--blue);letter-spacing:.5em;font-size:13px}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,80px);
+    background:#073763;color:#fff;font-weight:700;font-size:15px;
+    padding:13px 22px;border-radius:999px;box-shadow:0 14px 30px rgba(0,0,0,.3);
+    opacity:0;transition:transform .25s ease,opacity .25s ease;
+    z-index:10;max-width:calc(100vw - 32px);text-align:center;
+  }
+  .toast.show{transform:translate(-50%,0);opacity:1}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="moon" aria-hidden="true"></div>
+  <div class="avatar" aria-hidden="true">B</div>
+  <h1>Bintang Scholz</h1>
+  <p class="tagline">Pembuat LokerKu, Auto Clip 9:16, dan Quotes Laut. Konten kreator YouTube dari Indonesia.</p>
+  <span class="status-pill"><span class="dot" aria-hidden="true"></span> Profil GitHub publik, bisa dibuka siapa saja</span>
+  <div class="waves" aria-hidden="true">
+    <svg class="wave-back" viewBox="0 0 1200 74" preserveAspectRatio="none"><path d="M0,42 C150,10 300,70 450,42 C600,14 750,70 900,42 C1050,14 1150,60 1200,42 L1200,74 L0,74 Z" fill="#ffffff"/></svg>
+    <svg class="wave-front" viewBox="0 0 1200 74" preserveAspectRatio="none"><path d="M0,52 C180,22 320,74 500,50 C680,26 820,74 1000,50 C1100,36 1160,58 1200,50 L1200,74 L0,74 Z" fill="#f2f8ff"/></svg>
+  </div>
+</header>
+
+<main>
+  <div class="main-link">
+    <div class="info">
+      <h2>Profil GitHub resmi</h2>
+      <p>Alamat ini yang benar dan aktif. Simpan atau bagikan link ini, bisa dibuka dari HP mana pun tanpa login.</p>
+      <a class="url" href="https://github.com/bintangscholz" target="_blank" rel="noopener">github.com/bintangscholz</a>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/bintangscholz" target="_blank" rel="noopener">Buka Profil GitHub</a>
+      <button class="btn btn-ghost" type="button" data-copy="https://github.com/bintangscholz">Salin Link</button>
+    </div>
+  </div>
+
+  <section aria-labelledby="judul-404">
+    <h2 id="judul-404">Kenapa kemarin muncul 404?</h2>
+    <p class="lead">Karena username GitHub sudah diganti. Alamat lama yang pakai tambahan <b>-del</b> sudah tidak berlaku, jadi siapa pun yang membukanya akan ketemu halaman 404 Not Found. Alamat barunya tanpa <b>-del</b>, dan itu yang aktif sekarang.</p>
+    <div class="compare">
+      <div class="box bad">
+        <span class="label">Alamat lama, jangan dipakai</span>
+        <p class="addr">github.com/bintangscholz-del</p>
+        <p>Sudah mati sejak username diganti. Link lama yang pernah dibagikan perlu diganti dengan yang baru.</p>
+        <span class="badge badge-bad">404 Not Found</span>
+      </div>
+      <div class="box good">
+        <span class="label">Alamat baru, pakai yang ini</span>
+        <p class="addr">github.com/bintangscholz</p>
+        <p>Profil publik Bintang Scholz. Semua website di bawah ini juga pindah ke alamat baru ini.</p>
+        <span class="badge badge-good">Aktif dan publik</span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="judul-proyek">
+    <h2 id="judul-proyek">Website yang sudah live</h2>
+    <p class="lead">Tiga website ini terpasang di GitHub Pages dan bisa dibuka siapa saja dari perangkat apa pun.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        </div>
+        <span class="live"><i aria-hidden="true"></i>Live</span>
+        <h3>LokerKu</h3>
+        <p>Lowongan kerja remote asli yang ditarik otomatis dari beberapa sumber, lengkap dengan tombol lamar ke situs resminya.</p>
+        <span class="site">bintangscholz.github.io/lokerku</span>
+        <div class="row">
+          <a class="open" href="https://bintangscholz.github.io/lokerku/" target="_blank" rel="noopener">Buka Website</a>
+          <a class="repo" href="https://github.com/bintangscholz/lokerku" target="_blank" rel="noopener">Repo GitHub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <span class="live"><i aria-hidden="true"></i>Live</span>
+        <h3>Auto Clip 9:16</h3>
+        <p>Tempel link video YouTube, atur durasi potongan dan subtitle otomatis, lalu jadikan klip vertikal siap Shorts.</p>
+        <span class="site">bintangscholz.github.io/autoclip</span>
+        <div class="row">
+          <a class="open" href="https://bintangscholz.github.io/autoclip/" target="_blank" rel="noopener">Buka Website</a>
+          <a class="repo" href="https://github.com/bintangscholz/autoclip" target="_blank" rel="noopener">Repo GitHub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1"/><path d="M2 18c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1"/></svg>
+        </div>
+        <span class="live"><i aria-hidden="true"></i>Live</span>
+        <h3>Quotes Laut</h3>
+        <p>Quote yang berganti otomatis dalam Bahasa Indonesia, tema biru laut dan putih, bisa disalin dan diunduh jadi gambar.</p>
+        <span class="site">bintangscholz.github.io/quotes</span>
+        <div class="row">
+          <a class="open" href="https://bintangscholz.github.io/quotes/" target="_blank" rel="noopener">Buka Website</a>
+          <a class="repo" href="https://github.com/bintangscholz/quotes" target="_blank" rel="noopener">Repo GitHub</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="judul-link">
+    <h2 id="judul-link">Semua link resmi, siap disalin</h2>
+    <p class="lead">Tap tombol Salin, lalu tempel di bio YouTube, WhatsApp, Telegram, atau di mana pun. Semua alamat di bawah ini sudah dicek aktif pada 9 Desember 2026.</p>
+    <div class="link-list">
+      <div class="link-item">
+        <div class="what"><b>Profil GitHub</b><span>https://github.com/bintangscholz</span></div>
+        <button class="copy-btn" type="button" data-copy="https://github.com/bintangscholz">Salin</button>
+      </div>
+      <div class="link-item">
+        <div class="what"><b>LokerKu</b><span>https://bintangscholz.github.io/lokerku/</span></div>
+        <button class="copy-btn" type="button" data-copy="https://bintangscholz.github.io/lokerku/">Salin</button>
+      </div>
+      <div class="link-item">
+        <div class="what"><b>Auto Clip 9:16</b><span>https://bintangscholz.github.io/autoclip/</span></div>
+        <button class="copy-btn" type="button" data-copy="https://bintangscholz.github.io/autoclip/">Salin</button>
+      </div>
+      <div class="link-item">
+        <div class="what"><b>Quotes Laut</b><span>https://bintangscholz.github.io/quotes/</span></div>
+        <button class="copy-btn" type="button" data-copy="https://bintangscholz.github.io/quotes/">Salin</button>
+      </div>
+      <div class="link-item">
+        <div class="what"><b>YouTube Bintang Scholz</b><span>https://www.youtube.com/@BintangScholz</span></div>
+        <button class="copy-btn" type="button" data-copy="https://www.youtube.com/@BintangScholz">Salin</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="stars-line" aria-hidden="true">★ ★ ★</p>
+    <p>Bintang Scholz, Indonesia. Profil GitHub publik di github.com/bintangscholz</p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  (function () {
+    var toast = document.getElementById('toast');
+    var timer = null;
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+    }
+    function fallbackCopy(text) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(area);
+      return ok;
+    }
+    var buttons = document.querySelectorAll('[data-copy]');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy');
+        function done(ok) {
+          showToast(ok ? 'Link tersalin: ' + text : 'Gagal menyalin, salin manual ya: ' + text);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+        } else {
+          done(fallbackCopy(text));
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
